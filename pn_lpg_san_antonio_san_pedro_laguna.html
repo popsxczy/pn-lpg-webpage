@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PN LPG | Fast & Safe LPG Delivery - Brgy. San Antonio, San Pedro, Laguna</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --pn-navy: #0f2537;
+            --pn-navy-light: #1a3b56;
+            --pn-orange: #f97316;
+            --pn-orange-hover: #ea580c;
+            --pn-bg-light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--pn-bg-light);
+            color: #1e293b;
+            scroll-behavior: smooth;
+            /* Bottom padding on mobile so sticky footer never covers content */
+            padding-bottom: 84px;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 0;
+            }
+        }
+
+        /* Custom Brand Colors & Buttons */
+        .bg-pn-navy {
+            background-color: var(--pn-navy) !important;
+        }
+
+        .text-pn-navy {
+            color: var(--pn-navy) !important;
+        }
+
+        .bg-pn-orange {
+            background-color: var(--pn-orange) !important;
+        }
+
+        .text-pn-orange {
+            color: var(--pn-orange) !important;
+        }
+
+        .btn-pn-orange {
+            background-color: var(--pn-orange);
+            border-color: var(--pn-orange);
+            color: #ffffff;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-pn-orange:hover, .btn-pn-orange:focus {
+            background-color: var(--pn-orange-hover);
+            border-color: var(--pn-orange-hover);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .btn-pn-navy {
+            background-color: var(--pn-navy);
+            border-color: var(--pn-navy);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .btn-pn-navy:hover, .btn-pn-navy:focus {
+            background-color: var(--pn-navy-light);
+            border-color: var(--pn-navy-light);
+            color: #ffffff;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--pn-navy) 0%, #163752 100%);
+            color: #ffffff;
+        }
+
+        /* Product Cards */
+        .product-card {
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(15, 37, 55, 0.15);
+        }
+
+        .product-card.popular-card {
+            border: 2px solid var(--pn-orange);
+        }
+
+        /* Brand Toggle Pills */
+        .brand-pill-btn {
+            border-radius: 50rem;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            border: 2px solid var(--pn-navy);
+            color: var(--pn-navy);
+            background: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        .brand-pill-btn.active {
+            background-color: var(--pn-navy);
+            color: #ffffff;
+        }
+
+        /* Mobile Sticky Bottom Bar */
+        .mobile-sticky-bar {
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
+            z-index: 1030;
+        }
+
+        /* Desktop Live Mobile Preview Frame Toggle */
+        body.mobile-preview-mode {
+            background-color: #334155;
+            display: flex;
+            justify-content: center;
+        }
+
+        body.mobile-preview-mode #app-wrapper {
+            width: 390px;
+            max-width: 100%;
+            background-color: var(--pn-bg-light);
+            min-height: 100vh;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+            overflow-x: hidden;
+            padding-bottom: 84px;
+        }
+
+        body.mobile-preview-mode .mobile-sticky-bar {
+            display: block !important;
+            width: 390px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body>
+
+<div id="app-wrapper">
+    <!-- Top Desktop Utility & Live View Switcher -->
+    <div class="bg-dark text-white py-1 px-3 small d-none d-lg-flex justify-content-between align-items-center">
+        <div>
+            <i class="bi bi-geo-alt-fill text-pn-orange me-1"></i>
+            <strong>Store Location:</strong> Barangay San Antonio, San Pedro, Laguna &bull; <strong>Globe:</strong> 0977 735 8085
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span class="text-white-50">Test View:</span>
+            <button type="button" id="btnDesktopView" class="btn btn-sm btn-light py-0 px-2 fw-semibold" onclick="setPreviewMode('desktop')">
+                <i class="bi bi-laptop me-1"></i>Desktop Web
+            </button>
+            <button type="button" id="btnMobileView" class="btn btn-sm btn-outline-light py-0 px-2" onclick="setPreviewMode('mobile')">
+                <i class="bi bi-phone me-1"></i>Mobile View
+            </button>
+        </div>
+    </div>
+
+    <!-- Sticky Top Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-pn-navy sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold fs-4" href="#">
+                <span class="bg-pn-orange text-white rounded-3 px-2 py-1 me-2 d-inline-flex align-items-center justify-content-center">
+                    <i class="bi bi-fire"></i>
+                </span>
+                <span>PN <span class="text-pn-orange">LPG</span></span>
+            </a>
+
+            <!-- Mobile Direct Call Button in Top Navbar -->
+            <div class="d-flex align-items-center gap-2 d-lg-none">
+                <a href="tel:09777358085" class="btn btn-sm btn-pn-orange rounded-pill px-3">
+                    <i class="bi bi-telephone-fill me-1"></i>0977 735 8085
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-medium">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#prices">Tank Prices</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#coverage">Delivery Area</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#safety">Safety Guide</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#location">Store Info</a>
+                    </li>
+                </ul>
+                <div class="d-flex flex-column flex-lg-row gap-2">
+                    <a href="tel:09777358085" class="btn btn-outline-light rounded-pill px-3 d-none d-lg-inline-flex align-items-center fw-semibold">
+                        <i class="bi bi-telephone-fill me-2 text-pn-orange"></i>Call 0977 735 8085
+                    </a>
+                    <a href="#order-section" class="btn btn-pn-orange rounded-pill px-4">
+                        <i class="bi bi-chat-dots-fill me-1"></i>Order via SMS
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section + Side-by-Side Quick Order Card -->
+    <header class="hero-section py-4 py-lg-5" id="order-section">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                
+                <!-- Left Column: Store Pitch & Delivery Policy -->
+                <div class="col-12 col-lg-6 text-white pt-lg-2">
+                    <div class="d-inline-flex align-items-center bg-white bg-opacity-10 border border-light border-opacity-25 rounded-pill px-3 py-1 mb-3 small">
+                        <i class="bi bi-patch-check-fill text-pn-orange me-2"></i>
+                        <span>Family-Owned LPG Store &bull; Brgy. San Antonio, San Pedro</span>
+                    </div>
+
+                    <h1 class="display-5 fw-extrabold mb-3">
+                        Fast, Safe & Sealed <span class="text-pn-orange">LPG Delivery</span> in San Pedro
+                    </h1>
+                    
+                    <p class="lead text-white-50 mb-4">
+                        Factory-sealed <strong class="text-white">Optimum</strong> and <strong class="text-white">Shine Gaz</strong> cylinders delivered straight to your kitchen from <strong class="text-white">Barangay San Antonio, San Pedro, Laguna</strong>.
+                    </p>
+
+                    <!-- Direct Call & Text Box -->
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <a href="tel:09777358085" class="btn btn-pn-orange btn-lg rounded-3 px-4 flex-grow-1 flex-sm-grow-0">
+                            <i class="bi bi-telephone-outbound-fill me-2"></i>Call: 0977 735 8085
+                        </a>
+                        <a href="sms:09777358085" class="btn btn-outline-light btn-lg rounded-3 px-4 flex-grow-1 flex-sm-grow-0">
+                            <i class="bi bi-chat-left-text-fill me-2"></i>Direct Text (Globe)
+                        </a>
+                    </div>
+
+                    <!-- San Pedro Coverage Summary Card -->
+                    <div class="bg-white text-dark rounded-4 p-3 p-md-4 shadow-sm mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-truck text-pn-orange fs-4 me-2"></i>
+                            <h2 class="h6 fw-bold mb-0 text-pn-navy">San Pedro, Laguna Delivery Coverage</h2>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            We deliver within <strong>San Pedro, Laguna ONLY</strong> (Barangay San Antonio and nearby flat/lowland areas).
+                        </p>
+                        <div class="alert alert-danger py-2 px-3 mb-2 small border-0" role="alert">
+                            <div class="fw-bold mb-1"><i class="bi bi-x-circle-fill me-1"></i>No Delivery in These Areas & Roads:</div>
+                            <ul class="mb-0 ps-3">
+                                <li><strong>Langgam (Laggam), Laram</strong>, and all surrounding areas</li>
+                                <li><strong>Magsaysay</strong> and around <strong>Southpeak</strong></li>
+                                <li><strong>All uphill / elevated roads</strong> (<em>lahat ng paahon / paakyat na daan</em>)</li>
+                            </ul>
+                        </div>
+                        <a href="#coverage" class="small fw-bold text-pn-navy text-decoration-none">
+                            Check if your street/subdivision is covered <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Quick-Order Form & Live Calculator -->
+                <div class="col-12 col-lg-6">
+                    <div class="card border-0 rounded-4 shadow-lg text-dark">
+                        <div class="card-header bg-white border-bottom pt-4 pb-3 px-4 rounded-top-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h2 class="h5 fw-bold text-pn-navy mb-0">
+                                        <i class="bi bi-bag-check-fill text-pn-orange me-2"></i>Quick LPG Order Slip
+                                    </h2>
+                                    <small class="text-muted">Fill out below to generate your SMS or Viber/Chat order</small>
+                                </div>
+                                <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">
+                                    <i class="bi bi-circle-fill me-1 small"></i>Globe Ready
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-body p-4">
+                            <form id="lpgOrderForm" novalidate>
+                                <!-- 1. Brand Selection -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold small d-block">1. Choose LPG Brand (Same Price)</label>
+                                    <div class="btn-group w-100" role="group" aria-label="LPG Brand">
+                                        <input type="radio" class="btn-check" name="orderBrand" id="brandOptimum" value="Optimum" checked onchange="calculateTotal()">
+                                        <label class="btn btn-outline-dark fw-semibold py-2" for="brandOptimum">
+                                            <i class="bi bi-fire text-pn-orange me-1"></i>Optimum
+                                        </label>
+
+                                        <input type="radio" class="btn-check" name="orderBrand" id="brandShineGaz" value="Shine Gaz" onchange="calculateTotal()">
+                                        <label class="btn btn-outline-dark fw-semibold py-2" for="brandShineGaz">
+                                            <i class="bi bi-stars text-pn-orange me-1"></i>Shine Gaz
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- 2. Tank Size & Order Type -->
+                                <div class="row g-3 mb-3">
+                                    <div class="col-12 col-sm-6">
+                                        <label for="tankSize" class="form-label fw-semibold small">2. Tank Size</label>
+                                        <select class="form-select" id="tankSize" onchange="calculateTotal()" required>
+                                            <option value="11kg" selected>11 kg — ₱1,250</option>
+                                            <option value="5kg">5 kg — ₱600</option>
+                                            <option value="2.7kg">2.7 kg — ₱360</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-sm-6">
+                                        <label for="orderType" class="form-label fw-semibold small">3. Order Type</label>
+                                        <select class="form-select" id="orderType" onchange="calculateTotal()" required>
+                                            <option value="refill" selected>Refill / Tank Swap</option>
+                                            <option value="new">Brand New Tank (Inquire)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- 3. Quantity & Payment Method -->
+                                <div class="row g-3 mb-3">
+                                    <div class="col-6">
+                                        <label class="form-label fw-semibold small">4. Quantity</label>
+                                        <div class="input-group">
+                                            <button class="btn btn-outline-secondary" type="button" onclick="updateQty(-1)" aria-label="Decrease quantity">
+                                                <i class="bi bi-dash"></i>
+                                            </button>
+                                            <input type="number" class="form-control text-center fw-bold" id="tankQty" value="1" min="1" max="10" readonly>
+                                            <button class="btn btn-outline-secondary" type="button" onclick="updateQty(1)" aria-label="Increase quantity">
+                                                <i class="bi bi-plus"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="paymentMethod" class="form-label fw-semibold small">5. Payment</label>
+                                        <select class="form-select" id="paymentMethod">
+                                            <option value="Cash on Delivery (COD)" selected>Cash on Delivery</option>
+                                            <option value="GCash">GCash</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- 4. Customer Name & Address -->
+                                <div class="mb-3">
+                                    <label for="customerName" class="form-label fw-semibold small">6. Your Name</label>
+                                    <input type="text" class="form-control" id="customerName" placeholder="e.g., Juan Dela Cruz" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="customerAddress" class="form-label fw-semibold small">7. Complete Address & Landmark (San Pedro Lowland)</label>
+                                    <textarea class="form-control" id="customerAddress" rows="2" placeholder="House/Blk/Lot No., Street, Subdivision, Brgy. San Antonio / nearby flat area + Landmark" required></textarea>
+                                </div>
+
+                                <!-- Mandatory Coverage Confirmation Checkbox -->
+                                <div class="form-check mb-3 bg-light p-3 rounded-3 border">
+                                    <input class="form-check-input ms-0 me-2" type="checkbox" id="confirmArea" required>
+                                    <label class="form-check-label small text-dark" for="confirmArea">
+                                        I confirm my address is in a <strong>San Pedro flat/lowland area</strong> and <strong>NOT</strong> in Langgam (Laggam), Laram, Magsaysay, Southpeak, or an uphill (<em>paahon</em>) road.
+                                    </label>
+                                </div>
+
+                                <!-- Live Estimated Total -->
+                                <div class="bg-pn-navy text-white rounded-3 p-3 mb-3 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="small text-white-50">Estimated Total</div>
+                                        <div class="small" id="orderSummarySub">1x Optimum 11kg (Refill/Swap)</div>
+                                    </div>
+                                    <div class="fs-3 fw-extrabold text-pn-orange" id="totalPriceDisplay">₱1,250</div>
+                                </div>
+
+                                <!-- Validation Alert Box (Replaces alert()) -->
+                                <div id="formFeedbackAlert" class="alert d-none py-2 px-3 small mb-3" role="alert"></div>
+
+                                <!-- Primary & Secondary Action Buttons -->
+                                <div class="d-grid gap-2">
+                                    <button type="button" class="btn btn-pn-orange btn-lg rounded-3 py-3" onclick="sendOrderViaSMS()">
+                                        <i class="bi bi-chat-dots-fill me-2"></i>Send Order via SMS (0977 735 8085)
+                                    </button>
+                                    
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <a href="tel:09777358085" class="btn btn-pn-navy w-100 py-2 rounded-3">
+                                                <i class="bi bi-telephone-fill me-1"></i>Call Store
+                                            </a>
+                                        </div>
+                                        <div class="col-6">
+                                            <button type="button" class="btn btn-outline-secondary w-100 py-2 rounded-3 fw-semibold" onclick="copyOrderSlip()">
+                                                <i class="bi bi-clipboard-check me-1"></i>Copy Order Slip
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-center text-muted small mt-2 mb-0">
+                                    Prefer Viber or personal Messenger? Tap <strong>Copy Order Slip</strong> and paste it in your chat.
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Product & Pricing Section -->
+    <section class="py-5" id="prices">
+        <div class="container">
+            <div class="text-center mb-4">
+                <span class="badge bg-pn-orange bg-opacity-10 text-pn-orange fw-bold px-3 py-2 rounded-pill mb-2">
+                    UPDATED REFILL / SWAP PRICES
+                </span>
+                <h2 class="fw-extrabold text-pn-navy">Available LPG Cylinders & Prices</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">
+                    We carry genuine, factory-sealed <strong>Optimum</strong> and <strong>Shine Gaz</strong> tanks in three convenient household sizes—both at the exact same affordable price.
+                </p>
+
+                <!-- Brand Filter Tabs -->
+                <div class="d-inline-flex gap-2 p-1 bg-white rounded-pill shadow-sm border mt-2" role="group" aria-label="Select Brand to View">
+                    <button type="button" class="btn brand-pill-btn active" id="tabOptimum" onclick="switchCatalogBrand('Optimum')">
+                        <i class="bi bi-fire me-1"></i>Optimum
+                    </button>
+                    <button type="button" class="btn brand-pill-btn" id="tabShineGaz" onclick="switchCatalogBrand('Shine Gaz')">
+                        <i class="bi bi-stars me-1"></i>Shine Gaz
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3-Column Pricing Grid (Responsive: 1 col mobile, 3 cols desktop) -->
+            <div class="row row-cols-1 row-cols-md-3 g-4 mt-2">
+                
+                <!-- Card 1: 11kg (Most Popular) -->
+                <div class="col">
+                    <div class="card h-100 product-card popular-card bg-white position-relative">
+                        <div class="position-absolute top-0 start-50 translate-middle">
+                            <span class="badge bg-pn-orange text-white rounded-pill px-3 py-2 shadow-sm fw-bold">
+                                <i class="bi bi-star-fill me-1"></i>MOST POPULAR
+                            </span>
+                        </div>
+                        <div class="card-body p-4 pt-5 text-center d-flex flex-column">
+                            <div class="mx-auto bg-pn-navy text-white rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 68px; height: 68px;">
+                                <i class="bi bi-fire fs-2 text-pn-orange"></i>
+                            </div>
+                            <span class="text-uppercase fw-bold small text-pn-orange catalog-brand-label">Optimum</span>
+                            <h3 class="h4 fw-extrabold text-pn-navy mb-1">11 kg Cylinder</h3>
+                            <p class="text-muted small mb-3">Standard Family Kitchen Tank</p>
+                            
+                            <div class="my-3 py-3 bg-light rounded-3">
+                                <div class="small text-muted fw-semibold">Refill / Tank Swap</div>
+                                <div class="display-6 fw-extrabold text-pn-navy">₱1,250</div>
+                                <div class="small text-muted mt-1">Brand New w/ Tank: <em>Call/Text for price</em></div>
+                            </div>
+
+                            <ul class="list-unstyled small text-start text-muted mb-4 flex-grow-1">
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Ideal for daily home cooking</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Tamper-proof safety seal</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Free soap-test leak check on delivery</li>
+                            </ul>
+
+                            <button type="button" class="btn btn-pn-orange w-100 py-2 rounded-3" onclick="selectTankForOrder('11kg')">
+                                Select 11kg <span class="catalog-brand-label">Optimum</span> <i class="bi bi-arrow-up-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: 5kg -->
+                <div class="col">
+                    <div class="card h-100 product-card bg-white">
+                        <div class="card-body p-4 text-center d-flex flex-column">
+                            <div class="mx-auto bg-light text-pn-navy rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 68px; height: 68px;">
+                                <i class="bi bi-fire fs-2 text-pn-navy"></i>
+                            </div>
+                            <span class="text-uppercase fw-bold small text-pn-orange catalog-brand-label">Optimum</span>
+                            <h3 class="h4 fw-extrabold text-pn-navy mb-1">5 kg Cylinder</h3>
+                            <p class="text-muted small mb-3">Compact / Apartment & Small Kitchen</p>
+                            
+                            <div class="my-3 py-3 bg-light rounded-3">
+                                <div class="small text-muted fw-semibold">Refill / Tank Swap</div>
+                                <div class="display-6 fw-extrabold text-pn-navy">₱600</div>
+                                <div class="small text-muted mt-1">Brand New w/ Tank: <em>Call/Text for price</em></div>
+                            </div>
+
+                            <ul class="list-unstyled small text-start text-muted mb-4 flex-grow-1">
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Space-saving & lightweight</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Great for couples or small households</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Same safety valve & seal guarantee</li>
+                            </ul>
+
+                            <button type="button" class="btn btn-pn-navy w-100 py-2 rounded-3" onclick="selectTankForOrder('5kg')">
+                                Select 5kg <span class="catalog-brand-label">Optimum</span> <i class="bi bi-arrow-up-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: 2.7kg -->
+                <div class="col">
+                    <div class="card h-100 product-card bg-white">
+                        <div class="card-body p-4 text-center d-flex flex-column">
+                            <div class="mx-auto bg-light text-pn-navy rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 68px; height: 68px;">
+                                <i class="bi bi-fire fs-2 text-pn-navy"></i>
+                            </div>
+                            <span class="text-uppercase fw-bold small text-pn-orange catalog-brand-label">Optimum</span>
+                            <h3 class="h4 fw-extrabold text-pn-navy mb-1">2.7 kg Cylinder</h3>
+                            <p class="text-muted small mb-3">Portable / Backup & Outdoor Cooking</p>
+                            
+                            <div class="my-3 py-3 bg-light rounded-3">
+                                <div class="small text-muted fw-semibold">Refill / Tank Swap</div>
+                                <div class="display-6 fw-extrabold text-pn-navy">₱360</div>
+                                <div class="small text-muted mt-1">Brand New w/ Tank: <em>Call/Text for price</em></div>
+                            </div>
+
+                            <ul class="list-unstyled small text-start text-muted mb-4 flex-grow-1">
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Easy to carry & store anywhere</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Reliable emergency backup tank</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Factory-sealed & weight-verified</li>
+                            </ul>
+
+                            <button type="button" class="btn btn-pn-navy w-100 py-2 rounded-3" onclick="selectTankForOrder('2.7kg')">
+                                Select 2.7kg <span class="catalog-brand-label">Optimum</span> <i class="bi bi-arrow-up-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Delivery Coverage & Road Checker -->
+    <section class="py-5 bg-white border-top border-bottom" id="coverage">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-12 col-lg-6">
+                    <span class="badge bg-primary-subtle text-pn-navy fw-bold px-3 py-2 rounded-pill mb-2">
+                        SAN PEDRO, LAGUNA ONLY
+                    </span>
+                    <h2 class="fw-extrabold text-pn-navy mb-3">Quick Area & Road Coverage Checker</h2>
+                    <p class="text-muted mb-4">
+                        To keep our riders safe and ensure fast delivery from <strong>Barangay San Antonio</strong>, we only service flat/lowland areas in San Pedro, Laguna. Check your area below before ordering:
+                    </p>
+
+                    <!-- Interactive Area Checker Input -->
+                    <div class="card border rounded-4 p-3 p-md-4 bg-light mb-3">
+                        <label for="areaSearchInput" class="form-label fw-bold text-pn-navy small">
+                            Type your Barangay, Subdivision, or Street:
+                        </label>
+                        <div class="input-group mb-2">
+                            <input type="text" class="form-control" id="areaSearchInput" placeholder="e.g., San Antonio, Nueva, Landayan, Langgam, Southpeak..." onkeyup="checkDeliveryArea()">
+                            <button class="btn btn-pn-navy" type="button" onclick="checkDeliveryArea()">Check</button>
+                        </div>
+
+                        <!-- Quick Test Chips -->
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            <span class="small text-muted me-1">Quick check:</span>
+                            <button type="button" class="badge bg-white text-dark border" onclick="quickCheckTag('Brgy. San Antonio (Flat)')">San Antonio</button>
+                            <button type="button" class="badge bg-white text-dark border" onclick="quickCheckTag('Nueva / San Vicente Flat')">Nueva / San Vicente</button>
+                            <button type="button" class="badge bg-white text-dark border" onclick="quickCheckTag('Langgam / Laram')">Langgam / Laram</button>
+                            <button type="button" class="badge bg-white text-dark border" onclick="quickCheckTag('Magsaysay / Southpeak')">Magsaysay / Southpeak</button>
+                            <button type="button" class="badge bg-white text-dark border" onclick="quickCheckTag('Uphill / Paahon Road')">Uphill / Paahon</button>
+                        </div>
+
+                        <!-- Dynamic Checker Output -->
+                        <div id="areaCheckerResult" class="alert alert-secondary mb-0 small py-2 px-3">
+                            <i class="bi bi-info-circle-fill me-1"></i>Enter your barangay or tap a tag above to verify coverage.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Summary Cards: Included vs Excluded -->
+                <div class="col-12 col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="p-4 rounded-4 border border-success bg-success bg-opacity-10">
+                                <h3 class="h6 fw-bold text-success mb-2">
+                                    <i class="bi bi-check-circle-fill me-2"></i>COVERED AREAS (We Deliver Here)
+                                </h3>
+                                <ul class="small text-dark mb-0 ps-3">
+                                    <li class="mb-1"><strong>Barangay San Antonio</strong> (lowland / flat roads)</li>
+                                    <li class="mb-1">Nearby flat/lowland areas within <strong>San Pedro, Laguna</strong></li>
+                                    <li>Easily accessible main roads & subdivisions without steep inclines</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="p-4 rounded-4 border border-danger bg-danger bg-opacity-10">
+                                <h3 class="h6 fw-bold text-danger mb-2">
+                                    <i class="bi bi-x-octagon-fill me-2"></i>EXCLUDED AREAS & ROADS (No Delivery)
+                                </h3>
+                                <ul class="small text-dark mb-0 ps-3">
+                                    <li class="mb-1"><strong>Langgam (Laggam), Laram</strong>, and all surrounding areas</li>
+                                    <li class="mb-1"><strong>Magsaysay</strong> and areas around <strong>Southpeak</strong></li>
+                                    <li class="mb-1"><strong>All uphill / elevated roads</strong> (<em>lahat ng paahon / paakyat na kalsada</em>)</li>
+                                    <li>Cities/towns outside San Pedro, Laguna (Biñan, Muntinlupa, etc.)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety & Tank Inspection Guide -->
+    <section class="py-5" id="safety">
+        <div class="container">
+            <div class="text-center mb-4">
+                <span class="badge bg-pn-navy text-white fw-bold px-3 py-2 rounded-pill mb-2">
+                    SAFETY FIRST
+                </span>
+                <h2 class="fw-extrabold text-pn-navy">LPG Safety & Leak Check Guide</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">
+                    Your family's safety is our top priority. Follow these three essential habits every time you connect a cylinder.
+                </p>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                        <div class="bg-pn-orange bg-opacity-10 text-pn-orange rounded-3 d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px;">
+                            <i class="bi bi-droplet-half fs-4"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-pn-navy">1. Soap-and-Water Leak Test</h3>
+                        <p class="small text-muted mb-0">
+                            Apply soapy water around the tank valve, regulator, and hose connections. If bubbles form, turn off the regulator immediately and call us—<strong>never use a lighter or match</strong> to check for leaks.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                        <div class="bg-pn-orange bg-opacity-10 text-pn-orange rounded-3 d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px;">
+                            <i class="bi bi-shield-check fs-4"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-pn-navy">2. Upright & Ventilated</h3>
+                        <p class="small text-muted mb-0">
+                            Always keep your Optimum or Shine Gaz cylinder standing upright in a well-ventilated spot away from direct sunlight, electrical outlets, and open flames.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                        <div class="bg-pn-orange bg-opacity-10 text-pn-orange rounded-3 d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px;">
+                            <i class="bi bi-exclamation-triangle-fill fs-4"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-pn-navy">3. If You Smell Gas</h3>
+                        <p class="small text-muted mb-0">
+                            Do not switch lights or appliances on/off. Turn off the tank regulator, open all doors and windows for ventilation, and step outside before calling <strong>0977 735 8085</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Store Info & Footer -->
+    <footer class="bg-pn-navy text-white pt-5 pb-4" id="location">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-light border-opacity-10">
+                <div class="col-12 col-md-5">
+                    <div class="d-flex align-items-center fw-bold fs-4 mb-2">
+                        <span class="bg-pn-orange text-white rounded-3 px-2 py-1 me-2 d-inline-flex align-items-center justify-content-center">
+                            <i class="bi bi-fire"></i>
+                        </span>
+                        <span>PN <span class="text-pn-orange">LPG</span></span>
+                    </div>
+                    <p class="small text-white-50 mb-3">
+                        Your trusted neighborhood LPG store in Barangay San Antonio, San Pedro, Laguna. Supplying factory-sealed Optimum & Shine Gaz tanks with honest weight and friendly service.
+                    </p>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <h4 class="h6 fw-bold text-uppercase text-pn-orange mb-3">Store Location & Hours</h4>
+                    <ul class="list-unstyled small text-white-50 mb-0">
+                        <li class="mb-2">
+                            <i class="bi bi-geo-alt-fill text-pn-orange me-2"></i>Barangay San Antonio, San Pedro, Laguna
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-clock-fill text-pn-orange me-2"></i>Open Daily: 6:30 AM – 8:00 PM
+                        </li>
+                        <li>
+                            <i class="bi bi-truck text-pn-orange me-2"></i>San Pedro Lowland Areas Only
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <h4 class="h6 fw-bold text-uppercase text-pn-orange mb-3">Direct Order Hotline</h4>
+                    <p class="small text-white-50 mb-2">Call or text our Globe line directly:</p>
+                    <a href="tel:09777358085" class="btn btn-pn-orange w-100 fw-bold mb-2">
+                        <i class="bi bi-telephone-fill me-2"></i>0977 735 8085
+                    </a>
+                    <a href="sms:09777358085" class="btn btn-outline-light btn-sm w-100">
+                        <i class="bi bi-chat-dots-fill me-1"></i>Send SMS Order
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-3 text-center small text-white-50">
+                &copy; 2026 PN LPG &bull; Barangay San Antonio, San Pedro, Laguna. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile-Only Fixed Bottom Action Bar (d-md-none) -->
+    <div class="mobile-sticky-bar bg-white border-top p-2 d-md-none fixed-bottom">
+        <div class="container-fluid px-1">
+            <div class="row g-2">
+                <div class="col-4">
+                    <a href="tel:09777358085" class="btn btn-pn-navy w-100 py-2 d-flex flex-column align-items-center justify-content-center rounded-3">
+                        <i class="bi bi-telephone-fill fs-5"></i>
+                        <span class="small fw-bold" style="font-size: 0.75rem;">Call Now</span>
+                    </a>
+                </div>
+                <div class="col-4">
+                    <a href="sms:09777358085" class="btn btn-outline-dark w-100 py-2 d-flex flex-column align-items-center justify-content-center rounded-3 fw-semibold">
+                        <i class="bi bi-chat-dots-fill fs-5 text-pn-orange"></i>
+                        <span class="small fw-bold" style="font-size: 0.75rem;">Text SMS</span>
+                    </a>
+                </div>
+                <div class="col-4">
+                    <a href="#order-section" class="btn btn-pn-orange w-100 py-2 d-flex flex-column align-items-center justify-content-center rounded-3">
+                        <i class="bi bi-bag-check-fill fs-5"></i>
+                        <span class="small fw-bold" style="font-size: 0.75rem;">Order Form</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap 5.3 JS Bundle CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+<script>
+    // ==========================================
+// PN LPG PRICE SETTINGS (EDIT NUMBERS HERE)
+// ==========================================
+const LPG_CONFIG = {
+  phone: "09777358085",
+  prices: {
+    "11kg": 1250,
+    "5kg": 600,
+    "2.7kg": 360
+  }
+};
+
+// Automatically updates all price labels on the page
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-price-key]").forEach((el) => {
+    const size = el.getAttribute("data-price-key");
+    if (LPG_CONFIG.prices[size]) {
+      el.textContent = "₱" + LPG_CONFIG.prices[size].toLocaleString();
+    }
+  });
+});
+    // Store Configuration & Exact Pricing
+    const STORE_PHONE = "09777358085";
+    const TANK_PRICES = {
+        "11kg": 1250,
+        "5kg": 600,
+        "2.7kg": 360
+    };
+
+    let selectedCatalogBrand = "Optimum";
+
+    // Switch between Optimum and Shine Gaz in the Pricing Cards
+    function switchCatalogBrand(brandName) {
+        selectedCatalogBrand = brandName;
+
+        // Update tab active styles
+        document.getElementById("tabOptimum").classList.toggle("active", brandName === "Optimum");
+        document.getElementById("tabShineGaz").classList.toggle("active", brandName === "Shine Gaz");
+
+        // Update all brand labels inside the 3 pricing cards
+        const labels = document.querySelectorAll(".catalog-brand-label");
+        labels.forEach(el => {
+            el.textContent = brandName;
+        });
+    }
+
+    // Select a tank from the catalog cards, pre-fill the Quick Order Form, and scroll to it
+    function selectTankForOrder(size) {
+        if (selectedCatalogBrand === "Optimum") {
+            document.getElementById("brandOptimum").checked = true;
+        } else {
+            document.getElementById("brandShineGaz").checked = true;
+        }
+
+        document.getElementById("tankSize").value = size;
+        document.getElementById("orderType").value = "refill";
+        calculateTotal();
+
+        // Smooth scroll to the order form
+        document.getElementById("order-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Quantity Stepper (- / +)
+    function updateQty(delta) {
+        const qtyInput = document.getElementById("tankQty");
+        let current = parseInt(qtyInput.value, 10) || 1;
+        current = Math.min(10, Math.max(1, current + delta));
+        qtyInput.value = current;
+        calculateTotal();
+    }
+
+    // Live Price Calculator
+    function calculateTotal() {
+        const brand = document.querySelector('input[name="orderBrand"]:checked').value;
+        const size = document.getElementById("tankSize").value;
+        const orderType = document.getElementById("orderType").value;
+        const qty = parseInt(document.getElementById("tankQty").value, 10) || 1;
+
+        const summarySub = document.getElementById("orderSummarySub");
+        const totalDisplay = document.getElementById("totalPriceDisplay");
+
+        if (orderType === "refill") {
+            const unitPrice = TANK_PRICES[size] || 1250;
+            const total = unitPrice * qty;
+            summarySub.textContent = `${qty}x ${brand} ${size} (Refill / Swap)`;
+            totalDisplay.textContent = `₱${total.toLocaleString()}`;
+        } else {
+            summarySub.textContent = `${qty}x ${brand} ${size} (Brand New Cylinder)`;
+            totalDisplay.textContent = "Inquire Price";
+        }
+    }
+
+    // Build Formatted Order Slip Text
+    function buildOrderMessage() {
+        const brand = document.querySelector('input[name="orderBrand"]:checked').value;
+        const size = document.getElementById("tankSize").value;
+        const orderType = document.getElementById("orderType").value === "refill" ? "Refill / Tank Swap" : "Brand New Tank + Gas";
+        const qty = parseInt(document.getElementById("tankQty").value, 10) || 1;
+        const payment = document.getElementById("paymentMethod").value;
+        const name = document.getElementById("customerName").value.trim() || "(Not specified)";
+        const address = document.getElementById("customerAddress").value.trim() || "(Not specified)";
+
+        const unitPrice = TANK_PRICES[size] || 1250;
+        const totalText = document.getElementById("orderType").value === "refill"
+            ? `₱${(unitPrice * qty).toLocaleString()}`
+            : "For Price Inquiry";
+
+        return [
+            "PN LPG ORDER SLIP",
+            `Brand: ${brand}`,
+            `Tank: ${qty}x ${size} (${orderType})`,
+            `Est. Total: ${totalText}`,
+            `Payment: ${payment}`,
+            `Name: ${name}`,
+            `Address: ${address}`,
+            "(Confirmed: San Pedro flat/lowland area)"
+        ].join("\n");
+    }
+
+    // Validate Order Form before SMS / Copy
+    function validateOrderForm() {
+        const name = document.getElementById("customerName").value.trim();
+        const address = document.getElementById("customerAddress").value.trim();
+        const confirmed = document.getElementById("confirmArea").checked;
+        const alertBox = document.getElementById("formFeedbackAlert");
+
+        if (!name || !address) {
+            alertBox.className = "alert alert-warning py-2 px-3 small mb-3";
+            alertBox.innerHTML = '<i class="bi bi-exclamation-circle-fill me-1"></i>Please enter your <strong>Name</strong> and <strong>San Pedro Delivery Address</strong> first.';
+            return false;
+        }
+
+        // Check if user typed an excluded location in the address field
+        const lowerAddr = address.toLowerCase();
+        const excludedKeywords = ["langgam", "laggam", "laram", "magsaysay", "southpeak", "south peak", "paahon"];
+        const matchedExcluded = excludedKeywords.find(word => lowerAddr.includes(word));
+
+        if (matchedExcluded) {
+            alertBox.className = "alert alert-danger py-2 px-3 small mb-3";
+            alertBox.innerHTML = '<i class="bi bi-x-octagon-fill me-1"></i>Sorry, we do <strong>not</strong> deliver to Langgam, Laram, Magsaysay, Southpeak, or uphill (paahon) roads.';
+            return false;
+        }
+
+        if (!confirmed) {
+            alertBox.className = "alert alert-warning py-2 px-3 small mb-3";
+            alertBox.innerHTML = '<i class="bi bi-check-square me-1"></i>Please check the box confirming your address is in a <strong>flat/lowland San Pedro area</strong>.';
+            return false;
+        }
+
+        alertBox.classList.add("d-none");
+        return true;
+    }
+
+    // Primary Action: Open Phone SMS App with Pre-filled Order
+    function sendOrderViaSMS() {
+        if (!validateOrderForm()) return;
+
+        const message = buildOrderMessage();
+        const encodedBody = encodeURIComponent(message);
+        const alertBox = document.getElementById("formFeedbackAlert");
+
+        alertBox.className = "alert alert-success py-2 px-3 small mb-3";
+        alertBox.innerHTML = '<i class="bi bi-chat-dots-fill me-1"></i>Opening your SMS app to send order to <strong>0977 735 8085</strong>...';
+
+        // Standard SMS URI scheme compatible with Android & iOS
+        window.location.href = `sms:${STORE_PHONE}?body=${encodedBody}`;
+    }
+
+    // Secondary Action: Copy Order Slip to Clipboard (for Viber or Personal Messenger)
+    function copyOrderSlip() {
+        if (!validateOrderForm()) return;
+
+        const message = buildOrderMessage();
+        const tempTextarea = document.createElement("textarea");
+        tempTextarea.value = message;
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempTextarea);
+
+        const alertBox = document.getElementById("formFeedbackAlert");
+        alertBox.className = "alert alert-success py-2 px-3 small mb-3";
+        alertBox.innerHTML = '<i class="bi bi-clipboard-check-fill me-1"></i><strong>Order Slip Copied!</strong> You can now paste it into Viber, Messenger, or SMS (0977 735 8085).';
+    }
+
+    // Interactive Delivery Area & Road Checker
+    function quickCheckTag(text) {
+        document.getElementById("areaSearchInput").value = text;
+        checkDeliveryArea();
+    }
+
+    function checkDeliveryArea() {
+        const input = document.getElementById("areaSearchInput").value.trim().toLowerCase();
+        const resultBox = document.getElementById("areaCheckerResult");
+
+        if (!input) {
+            resultBox.className = "alert alert-secondary mb-0 small py-2 px-3";
+            resultBox.innerHTML = '<i class="bi bi-info-circle-fill me-1"></i>Enter your barangay or tap a tag above to verify coverage.';
+            return;
+        }
+
+        const excludedTerms = ["langgam", "laggam", "laram", "magsaysay", "southpeak", "south peak", "paahon", "uphill", "paakyat"];
+        const outsideCityTerms = ["binan", "biñan", "muntinlupa", "tunasan", "sta rosa", "santa rosa", "cabuyao", "calamba"];
+        const coveredTerms = ["san antonio", "nueva", "san vicente", "landayan", "poblacion", "cuyab", "santo nino", "sto nino", "rosario", "flat", "lowland", "san pedro"];
+
+        if (excludedTerms.some(term => input.includes(term))) {
+            resultBox.className = "alert alert-danger mb-0 small py-2 px-3";
+            resultBox.innerHTML = '<i class="bi bi-x-circle-fill me-1"></i><strong>Sorry, Not Covered:</strong> We do not deliver to Langgam, Laram, Magsaysay, Southpeak, or uphill (paahon) roads.';
+        } else if (outsideCityTerms.some(term => input.includes(term))) {
+            resultBox.className = "alert alert-danger mb-0 small py-2 px-3";
+            resultBox.innerHTML = '<i class="bi bi-x-circle-fill me-1"></i><strong>Outside Delivery Area:</strong> We deliver within San Pedro, Laguna ONLY.';
+        } else if (coveredTerms.some(term => input.includes(term))) {
+            resultBox.className = "alert alert-success mb-0 small py-2 px-3";
+            resultBox.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i><strong>Area Covered!</strong> As long as your exact street/road is flat (not paahon), we can deliver from Brgy. San Antonio.';
+        } else {
+            resultBox.className = "alert alert-warning mb-0 small py-2 px-3";
+            resultBox.innerHTML = '<i class="bi bi-telephone-fill me-1"></i><strong>Please Confirm via Call/Text:</strong> If this is a flat/lowland road in San Pedro (not Langgam, Laram, Magsaysay, or Southpeak), call/text <strong>0977 735 8085</strong>.';
+        }
+    }
+
+    // Desktop Helper: Toggle Simulated Mobile Frame vs Full Desktop View
+    function setPreviewMode(mode) {
+        const body = document.body;
+        const btnDesktop = document.getElementById("btnDesktopView");
+        const btnMobile = document.getElementById("btnMobileView");
+
+        if (mode === "mobile") {
+            body.classList.add("mobile-preview-mode");
+            btnMobile.className = "btn btn-sm btn-light py-0 px-2 fw-semibold";
+            btnDesktop.className = "btn btn-sm btn-outline-light py-0 px-2";
+        } else {
+            body.classList.remove("mobile-preview-mode");
+            btnDesktop.className = "btn btn-sm btn-light py-0 px-2 fw-semibold";
+            btnMobile.className = "btn btn-sm btn-outline-light py-0 px-2";
+        }
+    }
+
+    // Initialize default totals on load
+    document.addEventListener("DOMContentLoaded", calculateTotal);
+</script>
+
+</body>
+</html>
