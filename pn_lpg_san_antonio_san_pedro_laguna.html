@@ -314,7 +314,7 @@
                                     <div class="col-12 col-sm-6">
                                         <label for="tankSize" class="form-label fw-semibold small">2. Tank Size</label>
                                         <select class="form-select" id="tankSize" onchange="calculateTotal()" required>
-                                            <option value="11kg" selected>11 kg — ₱1,250</option>
+                                            <option value="11kg" selected>11 kg — ₱1,350</option>
                                             <option value="5kg">5 kg — ₱600</option>
                                             <option value="2.7kg">2.7 kg — ₱360</option>
                                         </select>
@@ -376,7 +376,7 @@
                                         <div class="small text-white-50">Estimated Total</div>
                                         <div class="small" id="orderSummarySub">1x Optimum 11kg (Refill/Swap)</div>
                                     </div>
-                                    <div class="fs-3 fw-extrabold text-pn-orange" id="totalPriceDisplay">₱1,250</div>
+                                    <div class="fs-3 fw-extrabold text-pn-orange" id="totalPriceDisplay">₱1,350</div>
                                 </div>
 
                                 <!-- Validation Alert Box (Replaces alert()) -->
@@ -457,7 +457,7 @@
                             
                             <div class="my-3 py-3 bg-light rounded-3">
                                 <div class="small text-muted fw-semibold">Refill / Tank Swap</div>
-                                <div class="display-6 fw-extrabold text-pn-navy">₱1,250</div>
+                                <div class="display-6 fw-extrabold text-pn-navy" data-price-key="11kg">₱1,350</div>
                                 <div class="small text-muted mt-1">Brand New w/ Tank: <em>Call/Text for price</em></div>
                             </div>
 
@@ -487,7 +487,7 @@
                             
                             <div class="my-3 py-3 bg-light rounded-3">
                                 <div class="small text-muted fw-semibold">Refill / Tank Swap</div>
-                                <div class="display-6 fw-extrabold text-pn-navy">₱600</div>
+                                <div class="display-6 fw-extrabold text-pn-navy" data-price-key="5kg">₱600</div>
                                 <div class="small text-muted mt-1">Brand New w/ Tank: <em>Call/Text for price</em></div>
                             </div>
 
@@ -517,7 +517,7 @@
                             
                             <div class="my-3 py-3 bg-light rounded-3">
                                 <div class="small text-muted fw-semibold">Refill / Tank Swap</div>
-                                <div class="display-6 fw-extrabold text-pn-navy">₱360</div>
+                                <div class="display-6 fw-extrabold text-pn-navy" data-price-key="2.7kg">₱360</div>
                                 <div class="small text-muted mt-1">Brand New w/ Tank: <em>Call/Text for price</em></div>
                             </div>
 
@@ -769,11 +769,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
     // Store Configuration & Exact Pricing
     const STORE_PHONE = "09777358085";
-    const TANK_PRICES = {
-        "11kg": 1250,
-        "5kg": 600,
-        "2.7kg": 360
-    };
+    const TANK_PRICES = LPG_CONFIG.prices; // prices come from LPG_CONFIG above
 
     let selectedCatalogBrand = "Optimum";
 
@@ -828,7 +824,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const totalDisplay = document.getElementById("totalPriceDisplay");
 
         if (orderType === "refill") {
-            const unitPrice = TANK_PRICES[size] || 1250;
+            const unitPrice = TANK_PRICES[size] || 0;
             const total = unitPrice * qty;
             summarySub.textContent = `${qty}x ${brand} ${size} (Refill / Swap)`;
             totalDisplay.textContent = `₱${total.toLocaleString()}`;
@@ -848,7 +844,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const name = document.getElementById("customerName").value.trim() || "(Not specified)";
         const address = document.getElementById("customerAddress").value.trim() || "(Not specified)";
 
-        const unitPrice = TANK_PRICES[size] || 1250;
+        const unitPrice = TANK_PRICES[size] || 0;
         const totalText = document.getElementById("orderType").value === "refill"
             ? `₱${(unitPrice * qty).toLocaleString()}`
             : "For Price Inquiry";
